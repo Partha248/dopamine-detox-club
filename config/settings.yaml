@@ -1,0 +1,140 @@
+# Dopamine Detox Club — Central Autopilot Configuration
+# Every choice here is tuned for USA (70%) + UK (30%), ages 18-34.
+
+channel:
+  name: "Dopamine Detox Club"
+  niche: "Dopamine Detox, Focus, Discipline, No Phone Addiction, Deep Work, Monk Mode, Brain Reset, Productivity Psychology"
+  audience:
+    primary_regions: ["US", "GB"]
+    region_weights:
+      US: 0.70
+      GB: 0.30
+    age_range: "18-34"
+    segments:
+      - "students"
+      - "creators"
+      - "remote workers"
+      - "young professionals"
+
+timezone: "America/New_York"
+
+# Viral Topic Hunter (Job 1)
+trends:
+  min_score_to_publish: 80
+  top_n_report: 5
+  lookback_hours: 48
+  dedup_days: 30
+  # Keep YouTube search.list calls capped to protect the 10,000 units/day quota.
+  # Each search.list costs 100 units; 2 uploads/day cost 3,200 units.
+  max_yt_search_calls: 6
+  seed_keywords:
+    - "dopamine detox"
+    - "phone addiction"
+    - "monk mode"
+    - "brain reset"
+    - "deep work focus"
+    - "quit scrolling shorts"
+    - "attention span fix"
+    - "5am morning reset"
+    - "how to study without distractions"
+    - "productivity psychology"
+  scoring_weights:
+    curiosity_gap: 0.25      # Does it open a loop the viewer must close?
+    pain_point: 0.25         # Does it hit a visceral 18-34 struggle (doomscrolling, burnout)?
+    shareability: 0.20       # Would someone send this to a friend or save for later?
+    search_volume: 0.15      # Rising US/UK demand across Google Trends & YT
+    low_competition: 0.15    # Room to win in Shorts feed without giant incumbents dominating
+
+# Script Engine (Job 2)
+scripts:
+  # Always generate all 3 cuts; publish AM=short/punchy, PM=deeper watch-time cut
+  durations_seconds: [30, 45, 60]
+  words_per_second: 2.6      # Tight, high-retention pacing for US/UK Shorts
+  slot_duration_map:
+    midday: 30               # Fast loop, high completion rate
+    evening: 60              # Deeper transformation / save-worthy list
+  llm:
+    provider: "gemini"       # "gemini" | "groq" | "template"
+    gemini_model: "gemini-2.5-flash"
+    groq_model: "llama-3.3-70b-versatile"
+    timeout_seconds: 45
+    temperature: 0.8
+
+# Video Production (Job 3)
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  clip_min_seconds: 2.0
+  clip_max_seconds: 3.0
+  zoom_factor: 1.08          # Subtle Ken Burns push-in for visual momentum
+  bgm_volume_db: -25         # Background music bed level relative to voiceover
+  hook_overlay_seconds: 3.0
+  voices:                    # Rotated across videos to prevent audience fatigue
+    - "en-US-GuyNeural"
+    - "en-US-AriaNeural"
+    - "en-GB-RyanNeural"
+  voice_rate: "+6%"          # Slightly brisker than default for better retention
+  whisper_model: "base"      # "tiny" or "base" (CPU int8 on GitHub Actions)
+  captions:
+    font_path: "assets/fonts/Montserrat-ExtraBold.ttf"
+    font_size: 72
+    text_color: "#FFFFFF"
+    highlight_color: "#FFD400" # Hormozi yellow active word
+    stroke_color: "#000000"
+    stroke_width: 6
+    words_per_chunk: 3
+    vertical_position_pct: 62
+  stock_queries_fallback:
+    - "stressed person phone dark room"
+    - "focus studying desk night"
+    - "morning sunlight coffee minimal"
+    - "alarm clock sunrise"
+    - "typing laptop deep work"
+    - "meditation calm breath"
+    - "walking city alone evening"
+    - "writing journal notebook"
+
+# SEO Packaging (Job 4)
+seo:
+  youtube:
+    max_title_chars: 50
+    hashtag_count: 3
+  instagram:
+    min_hashtags: 5
+    max_hashtags: 8
+  tiktok:
+    max_caption_chars: 150
+    hashtag_count: 3
+
+# Publishing & Retry Policy (Job 5)
+publishing:
+  stagger_minutes: 30
+  max_retries: 3
+  retry_backoff_seconds: 5
+  youtube_default_privacy: "public" # Switch to "unlisted" if GCP project awaits audit
+  youtube_category_id: "27"         # Education / Self-improvement
+  r2_temp_prefix: "temp_reels/"
+  r2_cleanup_after_publish: true
+
+# Performance & Self-Learning Loop (Job 6)
+analytics:
+  check_windows_hours: [24, 72]
+  hook_fail_retention_3s_pct: 50.0
+  high_share_rate_pct: 2.0
+  high_save_rate_pct: 3.0
+  high_retention_avg_pct: 70.0
+
+# Community Manager — Safe Mode (Job 7)
+community:
+  max_comments_per_video: 25
+  auto_reply_enabled: true
+  auto_reply_max_per_run: 5  # Algorithm-safe cap; never spam replies
+  auto_reply_safe_categories:
+    - "thank_you"
+    - "poll_answer"
+  require_approval_categories:
+    - "negative"
+    - "complex_question"
+    - "criticism"
+    - "medical_advice"

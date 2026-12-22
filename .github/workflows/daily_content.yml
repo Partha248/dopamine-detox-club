@@ -1,0 +1,114 @@
+name: Daily Content Production (Jobs 1-4)
+
+# Runs daily at 6:00 AM US EST (11:00 UTC).
+# Note: During US Daylight Saving Time (EDT, Mar-Nov), change cron to '0 10 * * *'.
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without external API calls or committing seen topics"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-content
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    env:
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg and system fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install lightweight Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: "Job 1: Hunt viral US/GB topics"
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m src.trend_hunter --dry-run
+          else
+            python -m src.trend_hunter --commit-seen
+          fi
+
+      - name: "Jobs 2-4: Produce MIDDAY slot (Script + Video + SEO)"
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAG="--dry-run"; fi
+          python -m src.script_writer --slot midday $FLAG
+          python -m src.video_maker --slot midday $FLAG
+          python -m src.seo_generator --slot midday $FLAG
+
+      - name: "Jobs 2-4: Produce EVENING slot (Script + Video + SEO)"
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAG="--dry-run"; fi
+          python -m src.script_writer --slot evening $FLAG
+          python -m src.video_maker --slot evening $FLAG
+          python -m src.seo_generator --slot evening $FLAG
+
+      - name: Upload MIDDAY artifact (3-day TTL — never committed to Git)
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-midday
+          path: |
+            output/midday/final.mp4
+            output/midday/thumbnail.jpg
+            output/midday/seo_package.json
+            output/midday/tiktok_caption.txt
+            output/midday/render_manifest.json
+          retention-days: 3
+          if-no-files-found: warn
+
+      - name: Upload EVENING artifact (3-day TTL — never committed to Git)
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-evening
+          path: |
+            output/evening/final.mp4
+            output/evening/thumbnail.jpg
+            output/evening/seo_package.json
+            output/evening/tiktok_caption.txt
+            output/evening/render_manifest.json
+          retention-days: 3
+          if-no-files-found: warn
+
+      - name: Commit reports and lightweight state JSONs
+        run: |
+          git config user.name "dopamine-detox-bot"
+          git config user.email "bot@dopaminedetoxclub.local"
+          git add data/ reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily content reports & state [skip ci]"
+            git push
+          else
+            echo "No state changes to commit."
+          fi

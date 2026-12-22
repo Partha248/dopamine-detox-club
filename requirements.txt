@@ -1,0 +1,19 @@
+# Lightweight Python 3.11 stack — zero paid APIs, no heavy ML frameworks
+requests>=2.31.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.1
+tzdata>=2024.1
+
+# Trend research (US / GB)
+pytrends>=4.9.2
+google-api-python-client>=2.120.0
+google-auth>=2.29.0
+google-auth-oauthlib>=1.2.0
+
+# Voiceover, captions & visual overlays
+edge-tts>=6.1.12
+faster-whisper>=1.0.3
+Pillow>=10.3.0
+
+# Temporary public video host for Meta IG Reels (Cloudflare R2 free tier, S3-compatible)
+boto3>=1.34.0

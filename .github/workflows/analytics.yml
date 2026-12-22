@@ -1,0 +1,89 @@
+name: Analytics, Self-Learning & Community Manager (Jobs 6-7)
+
+# Runs daily at 10:00 PM US EST (03:00 UTC) + Weekly report Sundays 11:00 PM EST (04:00 UTC Monday).
+# During EDT (Mar-Nov), shift each UTC hour earlier by 1 hour.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Analytics run mode"
+        type: choice
+        options: ["daily", "weekly"]
+        default: "daily"
+      dry_run:
+        description: "Run without live API calls"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analytics-community
+  cancel-in-progress: false
+
+jobs:
+  track-and-engage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Resolve analytics mode
+        id: cfg
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 4 * * 1" ]; then
+            echo "mode=weekly" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Job 6: Track 24h/72h KPIs & update learnings.md"
+        continue-on-error: true
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAG="--dry-run"; fi
+          python -m src.analytics --mode "${{ steps.cfg.outputs.mode }}" $FLAG
+
+      - name: "Job 7: Safe community manager & daily polls"
+        continue-on-error: true
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAG="--dry-run"; fi
+          python -m src.community $FLAG
+
+      - name: Commit analytics history, learnings, and reports
+        run: |
+          git config user.name "dopamine-detox-bot"
+          git config user.email "bot@dopaminedetoxclub.local"
+          git add data/ reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update analytics, learnings & community drafts [skip ci]"
+            git push
+          else
+            echo "No analytics or community changes to commit."
+          fi

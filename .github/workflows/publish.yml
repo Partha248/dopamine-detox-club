@@ -1,0 +1,125 @@
+name: Auto Publisher — Staggered US Peak Times (Job 5)
+
+# US EST schedule (staggered 30 mins per platform):
+#   12:30 PM EST (17:30 UTC) -> YouTube Shorts #1 (midday)
+#    1:00 PM EST (18:00 UTC) -> IG + FB Reels #1 + TikTok pack (midday)
+#    7:30 PM EST (00:30 UTC) -> YouTube Shorts #2 (evening)
+#    8:00 PM EST (01:00 UTC) -> IG + FB Reels #2 + TikTok pack (evening)
+# During EDT (Mar-Nov), shift each UTC hour earlier by 1 hour.
+on:
+  schedule:
+    - cron: "30 17 * * *"
+    - cron: "0 18 * * *"
+    - cron: "30 0 * * *"
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Content slot to publish"
+        type: choice
+        options: ["midday", "evening"]
+        default: "midday"
+      platform:
+        description: "Target platform"
+        type: choice
+        options: ["youtube", "meta", "all"]
+        default: "all"
+      dry_run:
+        description: "Simulate publish without calling live APIs"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+      R2_PUBLIC_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
+      TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+      TIKTOK_OPEN_ID: ${{ secrets.TIKTOK_OPEN_ID }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+    steps:
+      - name: Resolve slot and platform from cron or manual input
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+            echo "platform=${{ inputs.platform }}" >> "$GITHUB_OUTPUT"
+          else
+            case "${{ github.event.schedule }}" in
+              "30 17 * * *") echo "slot=midday" >> "$GITHUB_OUTPUT"; echo "platform=youtube" >> "$GITHUB_OUTPUT" ;;
+              "0 18 * * *")  echo "slot=midday" >> "$GITHUB_OUTPUT"; echo "platform=meta" >> "$GITHUB_OUTPUT" ;;
+              "30 0 * * *")  echo "slot=evening" >> "$GITHUB_OUTPUT"; echo "platform=youtube" >> "$GITHUB_OUTPUT" ;;
+              "0 1 * * *")   echo "slot=evening" >> "$GITHUB_OUTPUT"; echo "platform=meta" >> "$GITHUB_OUTPUT" ;;
+              *)             echo "slot=midday" >> "$GITHUB_OUTPUT"; echo "platform=all" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download latest rendered artifact for slot
+        uses: dawidd6/action-download-artifact@v6
+        continue-on-error: true
+        with:
+          workflow: daily_content.yml
+          workflow_conclusion: success
+          name: content-${{ steps.target.outputs.slot }}
+          path: output/${{ steps.target.outputs.slot }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: "Job 5a: Publish YouTube Shorts (isolated)"
+        if: steps.target.outputs.platform == 'youtube' || steps.target.outputs.platform == 'all'
+        continue-on-error: true
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAG="--dry-run"; fi
+          python -m src.publisher_youtube --slot "${{ steps.target.outputs.slot }}" $FLAG
+
+      - name: "Job 5b: Publish Meta Reels — IG & FB (isolated)"
+        if: steps.target.outputs.platform == 'meta' || steps.target.outputs.platform == 'all'
+        continue-on-error: true
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAG="--dry-run"; fi
+          python -m src.publisher_meta --slot "${{ steps.target.outputs.slot }}" $FLAG
+
+      - name: Commit updated posts_log.json
+        run: |
+          git config user.name "dopamine-detox-bot"
+          git config user.email "bot@dopaminedetoxclub.local"
+          git add data/posts_log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: log published post (${{ steps.target.outputs.slot }}/${{ steps.target.outputs.platform }}) [skip ci]"
+            git push
+          else
+            echo "No new post entries to commit."
+          fi
