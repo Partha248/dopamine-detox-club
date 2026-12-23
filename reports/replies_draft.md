@@ -1,4 +1,4 @@
-# Community Manager Drafts & Daily Polls — 2026-12-22
+# Community Manager Drafts & Daily Polls — 2026-12-23
 
 **Today's Topic:** I Quit Shorts and Reels for 30 Days — Honest Brain Results
 
@@ -18,13 +18,8 @@ Vote below — I'll pin the top comment in tomorrow's video.
 
 ---
 
-## Safe Auto-Replies Sent (1)
-- **[youtube] @alex_us** (`thank_you`): "Needed this today, thanks!" → *"Appreciate you! Stay locked in this week."* 
+## Safe Auto-Replies Sent (0)
+- _None sent in this run._
 
-## Waiting for Your Approval (3)
-- **[instagram] @sam_ldn** (`complex_question`): "IMPOSSIBLE honestly"
-  - Suggested reply: *"Appreciate you sharing that — even small daily resets compound fast over 7 days."*
-- **[youtube] @chris_dev** (`medical_advice`): "Does this work if I have ADHD and take meds?"
-  - Suggested reply: *"Thank you for sharing that. I'm not a medical professional, so checking in with a doctor or licensed specialist is always the best move alongside small daily habits."*
-- **[instagram] @mike99** (`negative`): "This feels fake, cold turkey never works."
-  - Suggested reply: *"Fair take — appreciate you watching anyway. Everyone resets differently; this protocol is just one approach that helps a lot of people cut distractions."*
+## Waiting for Your Approval (0)
+- _All clear — zero complex/negative comments waiting._
