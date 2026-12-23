@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T18:38:32.381842+00:00",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T17:48:20.143713+00:00",
   "min_score": 80,
-  "qualified_count": 6,
+  "qualified_count": 9,
   "selected_midday": {
     "topic": "I Quit Shorts and Reels for 30 Days — Honest Brain Results",
     "total_score": 95.6,
@@ -20,19 +20,19 @@
     "reference_urls": []
   },
   "selected_evening": {
-    "topic": "Your Phone Is Destroying Your Dopamine in 7 Days",
-    "total_score": 86.7,
-    "curiosity_gap": 79.0,
-    "pain_point": 98.0,
-    "shareability": 75.0,
-    "search_volume": 78.0,
-    "low_competition": 65.0,
-    "learning_adjustment": 6.0,
-    "source": "evergreen_backlog",
-    "region": "US/GB",
-    "viral_angle": "Call out the hidden daily damage, then give a 3-step friction reset viewers can do right now.",
-    "hook": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days.",
-    "us_uk_rationale": "Meta-scroll hooks interrupt US/UK 18-34 commuters and students right inside the feed, driving high 3s hold + shares to friends.",
+    "topic": "7-Day Dopamine Detox Challenge: What Actually Happens to Your Brain",
+    "total_score": 88.5,
+    "curiosity_gap": 94.0,
+    "pain_point": 82.0,
+    "shareability": 100.0,
+    "search_volume": 40.0,
+    "low_competition": 70.0,
+    "learning_adjustment": 8.0,
+    "source": "google_trends:US",
+    "region": "US",
+    "viral_angle": "Contrarian psychology insight paired with a dead-simple 3-step fix.",
+    "hook": "Nobody tells you the real truth about 7-day dopamine detox challenge: what actually happens to your brain.",
+    "us_uk_rationale": "Curiosity-gap framing outperforms generic advice with Gen Z/Millennial audiences across both US and UK feeds.",
     "reference_urls": []
   },
   "top_topics": [
@@ -50,6 +50,22 @@
       "viral_angle": "Time-boxed experiment showing day-by-day withdrawal vs. the focus breakthrough.",
       "hook": "I quit short-form video for 30 days. Here's what broke in my brain first.",
       "us_uk_rationale": "Before/after transformation arcs hold watch time past 45 seconds and create a natural loop back to the hook.",
+      "reference_urls": []
+    },
+    {
+      "topic": "7-Day Dopamine Detox Challenge: What Actually Happens to Your Brain",
+      "total_score": 88.5,
+      "curiosity_gap": 94.0,
+      "pain_point": 82.0,
+      "shareability": 100.0,
+      "search_volume": 40.0,
+      "low_competition": 70.0,
+      "learning_adjustment": 8.0,
+      "source": "google_trends:US",
+      "region": "US",
+      "viral_angle": "Contrarian psychology insight paired with a dead-simple 3-step fix.",
+      "hook": "Nobody tells you the real truth about 7-day dopamine detox challenge: what actually happens to your brain.",
+      "us_uk_rationale": "Curiosity-gap framing outperforms generic advice with Gen Z/Millennial audiences across both US and UK feeds.",
       "reference_urls": []
     },
     {
@@ -85,37 +101,21 @@
       "reference_urls": []
     },
     {
-      "topic": "3 Signs Your Brain Is Fried From Doomscrolling",
+      "topic": "How Phone Addiction Is Quietly Destroying Your Focus (3-Step Fix)",
       "total_score": 86.3,
       "curiosity_gap": 79.0,
-      "pain_point": 82.0,
-      "shareability": 75.0,
-      "search_volume": 82.0,
-      "low_competition": 72.0,
-      "learning_adjustment": 8.0,
-      "source": "evergreen_backlog",
-      "region": "US/GB",
-      "viral_angle": "Self-diagnosis checklist that makes viewers mentally count how many symptoms they have.",
-      "hook": "If you feel exhausted after doing nothing all day, check these 3 signs.",
-      "us_uk_rationale": "Diagnostic '3 signs' formats spike saves and comments ('I'm 3 for 3') — massive algorithm signals on Shorts & Reels.",
-      "reference_urls": []
-    },
-    {
-      "topic": "US Students Are Doing This 5AM Brain Reset to Fix Focus",
-      "total_score": 85.9,
-      "curiosity_gap": 67.0,
-      "pain_point": 82.0,
-      "shareability": 100.0,
-      "search_volume": 76.0,
-      "low_competition": 75.0,
+      "pain_point": 100.0,
+      "shareability": 90.0,
+      "search_volume": 47.3,
+      "low_competition": 70.0,
       "learning_adjustment": 6.0,
-      "source": "evergreen_backlog",
+      "source": "google_trends:US",
       "region": "US",
-      "viral_angle": "Actionable, zero-fluff morning or 24-hour reset blueprint tailored for students and remote workers.",
-      "hook": "Remote workers are ditching caffeine for this 24-hour brain reset.",
-      "us_uk_rationale": "Save-heavy blueprint content thrives on Instagram Reels and YouTube Shorts among ambitious US (70%) / UK (30%) young adults.",
+      "viral_angle": "Call out the hidden daily damage, then give a 3-step friction reset viewers can do right now.",
+      "hook": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days.",
+      "us_uk_rationale": "Meta-scroll hooks interrupt US/UK 18-34 commuters and students right inside the feed, driving high 3s hold + shares to friends.",
       "reference_urls": []
     }
   ],
-  "report_path": "reports\\2026-12-22_topics.md"
+  "report_path": "reports/2026-12-23_topics.md"
 }
