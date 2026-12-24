@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "slot": "midday",
-  "generated_at": "2026-12-23T17:48:20.359119+00:00",
-  "topic": "I Quit Shorts and Reels for 30 Days — Honest Brain Results",
-  "topic_score": 95.6,
+  "generated_at": "2026-12-24T17:37:20.484679+00:00",
+  "topic": "Your Phone Is Destroying Your Dopamine in 7 Days",
+  "topic_score": 86.7,
   "region": "US/GB",
   "selected_duration": "30s",
   "engine": "template_fallback",
-  "hook_overlay": "I QUIT SHORTS FOR 30 DAYS",
+  "hook_overlay": "FIX YOUR DOPAMINE IN 7 DAYS",
   "stock_queries": [
-    "scrolling smartphone close up hand",
-    "deleting app phone screen",
-    "alarm clock sunrise bedroom",
-    "person working focused laptop",
-    "running morning city street",
-    "reading book quiet cafe",
-    "journal writing pen close up",
-    "peaceful sunset skyline reflection"
+    "stressed person desk laptop",
+    "phone notification screen glow",
+    "alarm clock morning light",
+    "deep work typing keyboard",
+    "airplane mode smartphone hand",
+    "coffee minimal desk workspace",
+    "walking park morning light",
+    "confident student smiling campus"
   ],
   "highlight_keywords": [
     "dopamine",
@@ -34,34 +34,34 @@
   ],
   "versions": {
     "30s": {
-      "hook": "I quit short-form video for 30 days. Here's what broke in my brain first.",
-      "pain": "Your thumb scrolls before your brain even decides. One week turns into a month of brain fog.",
-      "steps": "Three rules saved me. One: delete the apps, use desktop only. Two: grayscale the screen. Three: replace morning scrolling with ten minutes outside.",
-      "proof": "In 7 days, my focus doubled. In 30 days, anxiety dropped.",
-      "cta_loop": "Save this challenge and start tonight. Because...",
-      "spoken_text": "I quit short-form video for 30 days. Here's what broke in my brain first. Your thumb scrolls before your brain even decides. One week turns into a month of brain fog. Three rules saved me. One: delete the apps, use desktop only. Two: grayscale the screen. Three: replace morning scrolling with ten minutes outside. In 7 days, my focus doubled. In 30 days, anxiety dropped. Save this challenge and start tonight. Because...",
-      "word_count": 72,
-      "est_seconds": 27.7
+      "hook": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days.",
+      "pain": "You know what to do, but your brain keeps begging for cheap hits instead of real work.",
+      "steps": "Do these 3 things today. One: no phone first 30 minutes awake. Two: one 45-minute deep work sprint. Three: grayscale your screen at night.",
+      "proof": "Give it 7 days. Focus locks in and brain fog clears.",
+      "cta_loop": "Save this reset for tomorrow morning. Because...",
+      "spoken_text": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days. You know what to do, but your brain keeps begging for cheap hits instead of real work. Do these 3 things today. One: no phone first 30 minutes awake. Two: one 45-minute deep work sprint. Three: grayscale your screen at night. Give it 7 days. Focus locks in and brain fog clears. Save this reset for tomorrow morning. Because...",
+      "word_count": 71,
+      "est_seconds": 27.3
     },
     "45s": {
-      "hook": "I quit short-form video for 30 days. Here's what broke in my brain first.",
-      "pain": "At first, you don't even realize you're hooked. You just feel scattered, irritable, and weirdly behind in life. Every tiny pause — waiting for coffee, sitting at a desk, lying in bed — becomes an excuse to escape into a feed.",
-      "steps": "Here's the exact 3-step protocol. One: delete short-form apps for seven days straight. Two: lock your phone away during your first two work hours. Three: track every urge on paper instead of obeying it.",
-      "proof": "By day three, the phantom thumb urge fades. By day seven, your sleep deepens and real conversations feel sharp again. Your attention span literally grows back.",
-      "cta_loop": "Follow for day-by-day dopamine resets. And if you're ready...",
-      "spoken_text": "I quit short-form video for 30 days. Here's what broke in my brain first. At first, you don't even realize you're hooked. You just feel scattered, irritable, and weirdly behind in life. Every tiny pause — waiting for coffee, sitting at a desk, lying in bed — becomes an excuse to escape into a feed. Here's the exact 3-step protocol. One: delete short-form apps for seven days straight. Two: lock your phone away during your first two work hours. Three: track every urge on paper instead of obeying it. By day three, the phantom thumb urge fades. By day seven, your sleep deepens and real conversations feel sharp again. Your attention span literally grows back. Follow for day-by-day dopamine resets. And if you're ready...",
-      "word_count": 124,
-      "est_seconds": 47.7
+      "hook": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days.",
+      "pain": "Most people think they're lazy. They're not. They're just overstimulated before breakfast. When you flood your brain with high-speed content at 8 AM, every normal task feels like dragging a boulder uphill.",
+      "steps": "Here's the 3-step reset anyone can do. One: leave your phone across the room overnight. Two: finish your single hardest task before checking a single message. Three: kill all non-human notifications forever.",
+      "proof": "In 7 days, mornings feel quiet again. You start getting more done before lunch than you used to in a whole day.",
+      "cta_loop": "Follow Dopamine Detox Club to lock in your focus. And remember...",
+      "spoken_text": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days. Most people think they're lazy. They're not. They're just overstimulated before breakfast. When you flood your brain with high-speed content at 8 AM, every normal task feels like dragging a boulder uphill. Here's the 3-step reset anyone can do. One: leave your phone across the room overnight. Two: finish your single hardest task before checking a single message. Three: kill all non-human notifications forever. In 7 days, mornings feel quiet again. You start getting more done before lunch than you used to in a whole day. Follow Dopamine Detox Club to lock in your focus. And remember...",
+      "word_count": 109,
+      "est_seconds": 41.9
     },
     "60s": {
-      "hook": "I quit short-form video for 30 days. Here's what broke in my brain first.",
-      "pain": "I used to swear I wasn't addicted. Then I checked my screen time and felt sick. Three hours a day vanishing into clips I couldn't even remember ten seconds later. My attention span was shredded. Books felt boring. Real work felt heavy. Every night ended with quiet regret.",
-      "steps": "So I ran a ruthless 3-step experiment. Step one: remove every endless-scroll app from my home screen and disable notifications. Step two: no phone for the first 30 minutes of the morning and last 60 minutes before sleep. Step three: swap quick dopamine for slow wins — lifting, deep work sprints, and real walks outside.",
-      "proof": "Here's the honest seven-day timeline. Days one and two feel strangely boring. Day four brings crazy mental clarity. By day seven, I finished projects I had stalled on for months. After 30 days, I felt like I got my old brain back.",
-      "cta_loop": "Save this to start your own 7-day test tomorrow. Because...",
-      "spoken_text": "I quit short-form video for 30 days. Here's what broke in my brain first. I used to swear I wasn't addicted. Then I checked my screen time and felt sick. Three hours a day vanishing into clips I couldn't even remember ten seconds later. My attention span was shredded. Books felt boring. Real work felt heavy. Every night ended with quiet regret. So I ran a ruthless 3-step experiment. Step one: remove every endless-scroll app from my home screen and disable notifications. Step two: no phone for the first 30 minutes of the morning and last 60 minutes before sleep. Step three: swap quick dopamine for slow wins — lifting, deep work sprints, and real walks outside. Here's the honest seven-day timeline. Days one and two feel strangely boring. Day four brings crazy mental clarity. By day seven, I finished projects I had stalled on for months. After 30 days, I felt like I got my old brain back. Save this to start your own 7-day test tomorrow. Because...",
-      "word_count": 169,
-      "est_seconds": 65.0
+      "hook": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days.",
+      "pain": "You're not lacking willpower. Your environment is hijacking your chemistry every single hour. Check your phone the second you wake up, and you tell your brain that cheap novelty beats everything else. Suddenly studying feels painful, creative work stalls, and you crash on the couch wondering where the day went.",
+      "steps": "Run this 3-step protocol for the next seven days. Step one: charge your phone outside your bedroom and use a cheap alarm clock. Step two: block your first 60 minutes for deep work with airplane mode turned on. Step three: take a daily 15-minute walk without earbuds so your mind can finally breathe and reset.",
+      "proof": "What happens in seven days? Your cravings drop dramatically. Tasks that used to take three hours suddenly take forty-five minutes. You feel calm, sharp, and back in control of your own time.",
+      "cta_loop": "Save this post and share it with one friend starting Monday. Because...",
+      "spoken_text": "Stop scrolling. Your phone is quietly draining your dopamine in 7 days. You're not lacking willpower. Your environment is hijacking your chemistry every single hour. Check your phone the second you wake up, and you tell your brain that cheap novelty beats everything else. Suddenly studying feels painful, creative work stalls, and you crash on the couch wondering where the day went. Run this 3-step protocol for the next seven days. Step one: charge your phone outside your bedroom and use a cheap alarm clock. Step two: block your first 60 minutes for deep work with airplane mode turned on. Step three: take a daily 15-minute walk without earbuds so your mind can finally breathe and reset. What happens in seven days? Your cravings drop dramatically. Tasks that used to take three hours suddenly take forty-five minutes. You feel calm, sharp, and back in control of your own time. Save this post and share it with one friend starting Monday. Because...",
+      "word_count": 161,
+      "est_seconds": 61.9
     }
   }
 }
