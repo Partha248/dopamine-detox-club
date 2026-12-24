@@ -1,4 +1,4 @@
-# Community Manager Drafts & Daily Polls — 2026-12-23
+# Community Manager Drafts & Daily Polls — 2026-12-24
 
 **Today's Topic:** I Quit Shorts and Reels for 30 Days — Honest Brain Results
 
