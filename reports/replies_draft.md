@@ -1,20 +1,18 @@
-# Community Manager Drafts & Daily Polls — 2026-12-24
+# Community Manager Drafts & Daily Polls — 2026-12-25
 
-**Today's Topic:** I Quit Shorts and Reels for 30 Days — Honest Brain Results
+**Today's Topic:** Your Phone Is Destroying Your Dopamine in 7 Days
 
 ## Daily Instagram Story Poll (Copy-Paste — 10s)
-- **Question:** Could you quit Shorts & Reels for 7 days?
-- **Sticker Options:** `YES, I'M IN` / `IMPOSSIBLE`
+- **Question:** Can you go 1 hour without your phone?
+- **Sticker Options:** `YES` / `IMPOSSIBLE`
 
 ## Daily YouTube Community Poll (Copy-Paste — 10s)
-> Quick honesty check for the club:
-If you deleted Shorts/Reels/TikTok for just 7 days, how would your focus change?
-Vote below — I'll pin the top comment in tomorrow's video.
+> Weekend challenge check: Would you join a 24-hour Dopamine Detox starting tomorrow morning?
 
-- [ ] I'd lock in immediately
-- [ ] Days 1-2 would wreck me
-- [ ] I already quit scrolling
-- [ ] Not ready yet
+- [ ] I'm doing it
+- [ ] Give me a 12-hour version
+- [ ] Only if coffee is allowed
+- [ ] Watching from the sidelines
 
 ---
 
