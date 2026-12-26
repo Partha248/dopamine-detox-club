@@ -1,18 +1,18 @@
-# Community Manager Drafts & Daily Polls — 2026-12-25
+# Community Manager Drafts & Daily Polls — 2026-12-26
 
-**Today's Topic:** Your Phone Is Destroying Your Dopamine in 7 Days
+**Today's Topic:** 3 Signs Your Brain Is Fried From Doomscrolling
 
 ## Daily Instagram Story Poll (Copy-Paste — 10s)
-- **Question:** Can you go 1 hour without your phone?
-- **Sticker Options:** `YES` / `IMPOSSIBLE`
+- **Question:** Do you check your phone in the first 5 min awake?
+- **Sticker Options:** `EVERY DAY` / `NEVER`
 
 ## Daily YouTube Community Poll (Copy-Paste — 10s)
-> Weekend challenge check: Would you join a 24-hour Dopamine Detox starting tomorrow morning?
+> Brain check: What's your #1 symptom of dopamine overload right now?
 
-- [ ] I'm doing it
-- [ ] Give me a 12-hour version
-- [ ] Only if coffee is allowed
-- [ ] Watching from the sidelines
+- [ ] Can't focus for 10 min
+- [ ] Tired after doing nothing
+- [ ] Reaching for phone on reflex
+- [ ] Feeling sharp today
 
 ---
 
